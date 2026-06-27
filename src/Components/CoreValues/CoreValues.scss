@@ -1,0 +1,353 @@
+// $color-teal-primary: #0093AB;
+// $color-teal-light: #eaf7f9;
+// $color-text-dark: #0b2529;
+// $color-text-muted: #537175;
+// $color-bg-white: #ffffff;
+// $color-shadow: rgba(0, 147, 171, 0.08);
+
+// $breakpoint-md: 960px;
+// $breakpoint-sm: 600px;
+// $transition-smooth: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+
+// // 50% of card height displacement (around 130px)
+// $card-displacement: 180px;
+
+// .coreValuesSection {
+//   padding: 5rem 4rem 14rem 4rem; 
+//   background-color: #ffffff;
+//   // font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+//   @media (max-width: $breakpoint-md) {
+//     padding: 4rem 1.5rem 8rem 1.5rem;
+//   }
+
+//   .sectionHeader {
+//     text-align: center;
+//     // max-width: 700px;
+//     margin: 0 auto 5rem auto;
+//     will-change: transform, opacity; // Hardware accelerates real-time tracking updates
+//     // text-align: left;
+
+//     .sectionDesc {
+//   font-size: 1rem;
+//   color: $color-text-muted;
+//   font-weight: 400;
+//   line-height: 1.7;
+//   max-width: 80%;
+//   margin: 1rem auto 0 auto;
+// }
+
+
+
+//     .subTitle {
+//       display: inline-block;
+//       color: $color-teal-primary;
+//       font-size: 0.8rem;
+//       font-weight: 300;
+//       text-transform: uppercase;
+//       letter-spacing: 2px;
+//       margin-bottom: 0.75rem;
+//     }
+
+//     .mainTitle {
+//       color: $color-text-dark;
+//       font-size: clamp(2rem, 4vw, 6rem);
+//     //   text-align: left;
+//       font-weight: 400;
+//       line-height: 1.2;
+//       margin: 0;
+//     }
+//   }
+
+//   .cardsGrid {
+//     display: grid;
+//     grid-template-columns: repeat(5, 1fr);
+//     gap: 1.5rem;
+//     // max-width: 1400px;
+//     margin: 0 auto;
+
+//     @media (max-width: 1200px) {
+//       grid-template-columns: repeat(3, 1fr);
+//     }
+
+//     @media (max-width: $breakpoint-md) {
+//       grid-template-columns: repeat(2, 1fr);
+//       gap: 1.25rem;
+//     }
+
+//     @media (max-width: $breakpoint-sm) {
+//       grid-template-columns: 1fr;
+//     }
+//   }
+
+//   .valueCard {
+//     background-color: $color-bg-white;
+//     border: 2px solid rgba(0, 0, 0, 0.158);
+//     border-radius: 20px;
+//     padding: 2.5rem 1.5rem;
+//     text-align: center;
+//     display: flex;
+//     flex-direction: column;
+//     align-items: center;
+//     box-shadow: 0 10px 30px $color-shadow;
+//     cursor: pointer;
+//     will-change: transform, opacity;
+    
+//     // We remove standard transition timers on transforms so they follow your mouse wheel movements instantly without a delay lag
+//     transition: opacity 0.3s ease, background-color 0.4s ease, border-color 0.4s ease;
+
+//     // --- Dynamic Parallax Movement Logic ---
+//     // Calculates position continuously: multiplier updates directly from variable state
+//     transform: translateY(calc(#{$card-displacement} * (1 - var(--scroll-offset))));
+
+//     @media (max-width: $breakpoint-sm) {
+//       transform: translateY(0) !important;
+//     }
+
+//     // Modern Hover interactions
+//     &:hover {
+//       background-color: rgba(235, 255, 253, 0.116);
+//       border-color:  rgba(109, 109, 109, 0.664);
+      
+//       box-shadow: 0 20px 40px rgba(133, 133, 133, 0.055);
+      
+//       // Adds a subtle scale effect while preserving the current scroll height offset position
+//       transform: translateY(calc(#{$card-displacement} * (1 - var(--scroll-offset)))) scale(1.03);
+
+//       @media (max-width: $breakpoint-sm) {
+//         transform: translateY(-5px) scale(1.03) !important;
+//       }
+
+//       .iconWrapper {
+//         background-color: $color-teal-primary;
+//         transform: rotate(5deg);
+//         img { filter: brightness(0) invert(1); }
+//       }
+//     }
+
+//     // Regular row cards do not have a starting height displacement shift applied
+//     &:not(.offsetCard) {
+//       transform: translateY(calc(0px * (1 - var(--scroll-offset))));
+      
+//       &:hover {
+//         transform: translateY(-8px) scale(1.03);
+//       }
+//     }
+
+//     .iconWrapper {
+//       width: 80px;
+//       height: 80px;
+//       border-radius: 16px;
+//       background-color: $color-teal-light;
+//       display: flex;
+//       align-items: center;
+//       justify-content: center;
+//       margin-bottom: 1.75rem;
+//       transition: transform 0.4s ease, background-color 0.4s ease;
+
+//       .vectorIcon {
+//         object-fit: contain;
+//       }
+//     }
+
+//     .metricNumber {
+//       font-size: clamp(1.75rem, 2.3vw, 2rem);
+//       font-weight: 700;
+//       color: rgb(3, 90, 90);
+//       line-height: 1.1;
+//       margin-bottom: 0.5rem;
+//     }
+
+//     .metricLabel {
+//       font-size: 0.95rem;
+//       font-weight: 500;
+//       color: $color-text-muted;
+//       line-height: 1.4;
+//       margin: 0;
+//     }
+//   }
+// }
+
+
+
+// Dark Enterprise Color Palette
+$bg-dark: #0a0c10;
+$card-bg-dark: #11141a;
+$border-dark: rgba(255, 255, 255, 0.08);
+$border-hover-light: rgba(255, 255, 255, 0.25);
+
+$text-white: #ffffff;
+$text-muted: #94a3b8;
+
+$breakpoint-md: 960px;
+$breakpoint-sm: 600px;
+
+// Displacement controls for scroll parallax mapping
+$card-displacement: 160px;
+
+.coreValuesSection {
+  padding: 8rem 4rem 14rem 4rem; 
+  background-color: $bg-dark;
+  font-family: var(--font-inter), sans-serif;
+
+  @media (max-width: $breakpoint-md) {
+    padding: 6rem 1.5rem 8rem 1.5rem;
+  }
+
+  .sectionHeader {
+    text-align: center;
+    margin: 0 auto 6rem auto;
+    will-change: transform, opacity;
+
+    .mainTitle {
+      color: $text-white;
+      font-family: var(--font-heading), sans-serif;
+      font-size: clamp(2.2rem, 4.2vw, 3.8rem);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+    }
+
+    .sectionDesc {
+      font-size: clamp(1rem, 1.1vw, 1.125rem);
+      color: $text-muted;
+      font-weight: 400;
+      line-height: 1.7;
+      max-width: 750px;
+      margin: 0 auto;
+    }
+  }
+
+  .cardsGrid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1.5rem;
+    max-width: 1280px;
+    margin: 0 auto;
+
+    @media (max-width: 1200px) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    @media (max-width: $breakpoint-md) {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+    }
+
+    @media (max-width: $breakpoint-sm) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .valueCard {
+    background-color: $card-bg-dark;
+    border: 1px solid $border-dark;
+    border-radius: 20px;
+    padding: 3rem 1.5rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+    cursor: pointer;
+    will-change: transform, opacity;
+    
+    // Quick, responsive visual timers for clean transitions
+    transition: opacity 0.3s ease, background-color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+
+    // --- Dynamic Scroll Position Tracking ---
+    transform: translateY(calc(#{$card-displacement} * (1 - var(--scroll-offset))));
+
+    @media (max-width: $breakpoint-sm) {
+      transform: translateY(0) !important;
+    }
+
+    // Modern Enterprise Hover Styles
+    &:hover {
+      background-color: lighten($card-bg-dark, 1.5%);
+      border-color: $border-hover-light;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6);
+      
+      // Keeps parallax alignment accurate during microscale jumps
+      transform: translateY(calc(#{$card-displacement} * (1 - var(--scroll-offset)))) scale(1.03);
+
+      @media (max-width: $breakpoint-sm) {
+        transform: translateY(-5px) scale(1.03) !important;
+      }
+
+      .iconWrapper {
+        background-color: $text-white;
+        transform: translateY(-6px);
+        
+        img { 
+          filter: brightness(0); // Seamless switch to solid pure dark vector variant
+        }
+      }
+
+      .contentWrapper {
+        .cardTitle {
+          color: $text-white;
+          transform: translateY(-2px);
+        }
+        .cardDesc {
+          color: rgba($text-white, 0.85);
+        }
+      }
+    }
+
+    // Flat baseline positioning mechanics for zero-offset cards
+    &:not(.offsetCard) {
+      transform: translateY(calc(0px * (1 - var(--scroll-offset))));
+      
+      &:hover {
+        transform: translateY(-8px) scale(1.03);
+      }
+    }
+
+    .iconWrapper {
+      width: 72px;
+      height: 72px;
+      border-radius: 16px;
+      background-color: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 2rem;
+      transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), background-color 0.4s ease;
+
+      .vectorIcon {
+        object-fit: contain;
+        filter: brightness(0) invert(1); // Converts your icons into clean white graphics
+        transition: filter 0.4s ease;
+      }
+    }
+
+    .contentWrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+
+      .cardTitle {
+        font-family: var(--font-heading), sans-serif;
+        font-size: clamp(1.25rem, 1.5vw, 1.5rem);
+        font-weight: 700;
+        color: rgba($text-white, 0.95);
+        line-height: 1.2;
+        margin: 0;
+        letter-spacing: -0.01em;
+        transition: transform 0.3s ease, color 0.3s ease;
+      }
+
+      .cardDesc {
+        font-size: 0.9rem;
+        font-weight: 400;
+        color: $text-muted;
+        line-height: 1.5;
+        margin: 0;
+        transition: color 0.3s ease;
+      }
+    }
+  }
+}

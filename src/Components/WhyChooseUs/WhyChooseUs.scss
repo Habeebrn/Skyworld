@@ -1,0 +1,180 @@
+
+
+// Brand Theme Design Variable Tokens
+$color-teal-primary: #0093AB;
+$color-text-dark: #0b2529;
+$color-text-muted: #537175;
+$color-bg-white: #ffffff;
+$color-poster-bg: #f8fbfb;
+$color-card-shadow: rgba(11, 37, 41, 0.08);
+
+$breakpoint-md: 960px;
+$breakpoint-sm: 650px;
+
+.whyChooseUsSection {
+  padding: 6rem 4rem 10rem 4rem;
+  background-color: #ffffff;
+  width: 100%;
+  max-width: 100vw;
+  overflow: hidden; // Keeps viewport perfectly clean and locks out scrollbars
+  position: relative;
+
+
+         @media (max-width: 480px) {
+padding: 4rem 1.5rem;
+
+      }
+
+  @media (max-width: $breakpoint-md) {
+    padding: 6rem 1.5rem;
+  }
+
+  .sectionHeader {
+    text-align: center;
+    // max-width: 850px;
+    margin: 0 auto 6rem auto;
+    transition: transform 0.2s ease-out, opacity 0.2s ease-out;
+    will-change: transform, opacity;
+
+    .mainTitle {
+        //  text-transform: uppercase;
+    // margin-bottom: 16px;
+    color: #000;
+  
+      font-size: clamp(2rem, 3.5vw, 4rem);
+      // font-size: clamp(2rem, 4vw, 6rem);
+    //   text-align: left;
+      font-weight: 400;
+
+
+     
+      margin: 0;
+    }
+  }
+
+  // Centered wrapper window to anchor our card deck container
+  .pillarsContainer {
+    width: 100%;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  // --- Slide-out Deck Grid ---
+  .pillarsGrid {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    // The grid gap establishes the final clean spacing seen in Screenshot (1405).png
+    gap: 2rem; 
+    width: 100%;
+    max-width: 1200px;
+    position: relative;
+
+    @media (max-width: $breakpoint-md) {
+      gap: 1.25rem;
+    }
+
+    @media (max-width: $breakpoint-sm) {
+      flex-direction: column;
+      gap: 2rem;
+    }
+  }
+
+  // --- Poster Canvas Architecture ---
+  .pillarPosterCard {
+    background-color: $color-poster-bg;
+    border: 1px solid rgba(0, 147, 171, 0.06);
+    border-radius: 16px;
+    aspect-ratio: 3 / 4; 
+    flex: 1;
+    max-width: 290px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    padding: 2.25rem 2rem;
+    box-shadow: 0 15px 35px $color-card-shadow;
+    will-change: transform, opacity;
+    
+    // Linear frame transition rate follows mouse wheel steps perfectly without lag
+    transition: transform 0.1s linear, opacity 0.1s linear;
+
+    @media (max-width: $breakpoint-sm) {
+      width: 100%;
+      max-width: 340px;
+      aspect-ratio: 3.2 / 4;
+      // On small phones, bypass deck splits and display as a normal vertical block stack
+      transform: none !important;
+      opacity: 1 !important;
+    }
+
+    .cardTopRow {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      margin-bottom: 2.5rem;
+
+      .brandTag {
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        color: rgba(11, 37, 41, 0.35);
+      }
+      
+      .miniLogo {
+        opacity: 0.45;
+        display: flex;
+        align-items: center;
+      }
+    }
+
+    .cardBody {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      z-index: 3;
+      position: relative;
+    }
+
+    .pillarTitle {
+      color: $color-text-dark;
+      font-size: clamp(1.4rem, 2vw, 1.75rem);
+      font-weight: 300;
+      line-height: 1.25;
+      letter-spacing: -0.4px;
+      margin: 0 0 0.85rem 0;
+    }
+
+    .pillarDescription {
+      color: $color-text-muted;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      margin: 0;
+      font-weight: 400;
+      max-width: 90%;
+    }
+
+    .graphicWrapper {
+      position: absolute;
+      bottom: -4px; 
+      left: 0;
+      width: 100%;
+      height: 45%; 
+      z-index: 1;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+
+      .bottomGraphic {
+        width: 100%;
+        height: auto;
+        display: block;
+        opacity: 0.85;
+      }
+    }
+  }
+}

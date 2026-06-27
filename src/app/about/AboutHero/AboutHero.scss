@@ -1,0 +1,249 @@
+// Layout Variable Palette Tokens
+$bg-outer-canvas: #faf8ff; // Soft clean white with purple undertone matching the image background texture
+$bg-curved-block:#EAF7F9; // The smooth pastel lavender/purple curved section backdrop container
+$color-card-light: #f8fbfb; // Base purple tint value applied onto outer features
+$color-card-dark: #0093ab; // Standout contrast background card matching the center element matrix
+$text-dark: #1e1b4b;
+$text-muted: #4f46e5;
+
+.about-hero-section {
+  width: 100%;
+  background-color: $bg-outer-canvas;
+  padding-top: 110px;
+  box-sizing: border-box;
+}
+
+// Upper Section Alignment Styles
+.about-header-intro {
+  max-width: 800px;
+  width: 90%;
+  margin: 0 auto 60px auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+
+  .mini-badge {
+    background-color: rgba($text-muted, 0.08);
+    color: $text-muted;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 6px 18px;
+    border-radius: 20px;
+    border: 1px solid rgba($text-muted, 0.15);
+  }
+
+  .about-main-title {
+    font-size: clamp(2rem, 3.5vw, 4rem);
+    font-weight: 400; // Matches the clean, thin elegant typographic presentation
+    color: #111827;
+    margin: 0;
+    letter-spacing: -0.02em;
+
+
+  }
+
+  .about-lead-text {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: #6b7280;
+    margin: 0;
+    font-weight: 300;
+
+        @media (max-width: 768px) {
+      // font-size: 2.8rem;
+            // text-align: justify;
+
+    }
+
+  }
+}
+
+// Massive Curved Purple Structural Canvas Block Container
+.about-curved-container {
+  width: 100%;
+  background-color: $bg-curved-block;
+  
+  // Creates the premium organic stadium top curve from the layout asset cleanly
+  border-top-left-radius: 50% 40px;
+  border-top-right-radius: 50% 40px;
+  padding: 150px 0;
+  box-sizing: border-box;
+
+  @media (max-width: 992px) {
+    border-top-left-radius: 24px;
+    border-top-right-radius: 24px;
+    padding: 60px 0;
+  }
+
+  .about-content-wrapper {
+    // max-width: 1200px;
+    width: 90%;
+    margin: 0 auto;
+  }
+}
+
+// Split Row Column Layout Styles
+.about-split-row {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 60px;
+  align-items: flex-end;
+  margin-bottom: 100px;
+
+  @media (max-width: 992px) {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-bottom: 40px;
+  }
+
+  .split-left {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+
+    .sub-badge {
+      background-color: rgba(255, 255, 255, 0.4);
+      color: #6b21a8;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 6px;
+    }
+
+    .split-title {
+      font-size: clamp(2rem, 3.5vw, 4rem);
+      font-weight: 400;
+      line-height: 1.15;
+      color: #111827;
+      margin: 0;
+      letter-spacing: -0.01em;
+
+      @media (max-width: 576px) {
+        font-size: 2rem;
+      }
+    }
+  }
+
+  .split-right {
+    .split-description {
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: #374151;
+      margin: 0;
+      font-weight: 400;
+    }
+  }
+}
+
+// Cards Component Display Block Matrix
+.about-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+
+  @media (max-width: 992px) {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+}
+
+.feature-card {
+  border-radius: 16px;
+  padding: 32px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  height: 480px; // Sets a strict layout depth bound matching the reference image profile
+  transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+
+  @media (max-width: 1200px) {
+    height: 440px;
+    padding: 24px;
+  }
+
+  &:hover {
+    transform: translateY(-6px);
+  }
+
+  .card-top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 18px;
+
+    .card-tag-title {
+      font-size: 1.25rem;
+      font-weight: 400;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+
+    .card-arrow-icon {
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+
+  .card-desc-text {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin: 0 0 32px 0;
+    font-weight: 400;
+  }
+
+  // Anchor container crop boundaries holding structural landscapes cleanly
+  .card-image-box {
+    width: 100%;
+    margin-top: auto; // Pins the landscape images cleanly flush to the card floors
+    height: 220px;
+    border-radius: 12px;
+    overflow: hidden;
+
+    @media (max-width: 1200px) {
+      height: 180px;
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+  }
+
+  &:hover .card-image-box img {
+    transform: scale(1.04);
+  }
+
+  // Light Card Variation Styles Mapping Logic
+  &.card-variant-light {
+    background-color: $color-card-light;
+    
+    .card-top-header {
+      .card-tag-title { color: #1f1d2b; }
+      .card-arrow-icon { color: #1f1d2b; }
+    }
+    .card-desc-text {
+      color: #4b5563;
+    }
+  }
+
+  // Dark Center Spotlight Card Variant Styling Logic
+  &.card-variant-dark {
+    background-color: $color-card-dark;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    
+    .card-top-header {
+      .card-tag-title { color: #ffffff; }
+      .card-arrow-icon { color: #ffffff; }
+    }
+    .card-desc-text {
+      color: #ebe8e8;
+    }
+  }
+}

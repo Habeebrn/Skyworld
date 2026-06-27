@@ -1,0 +1,269 @@
+// Theme Tokens Based On Screenshot References
+$color-dark-text: #1a2c2ae7;
+$color-white: #ffffff;
+$color-lime: #22C55E; // Vivid contrast brand color
+
+// Glass parameters matching your capsule track design
+$glass-capsule-bg: rgba(255, 255, 255, 0.15);
+$glass-capsule-border: rgba(255, 255, 255, 0.25);
+$glass-blur: blur(24px);
+
+$transition-fluid: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), 
+                   opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+                   visibility 0.45s;
+                   
+$breakpoint-desktop: 1120px;
+
+.headerContainer {
+  position: fixed; // Switch to fixed for global scroll control tracking
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  padding: 1.25rem 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+  will-change: transform, opacity;
+
+  // Hides the layout smoothly on down-scroll
+  &.isScrollHidden {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+
+  @media (max-width: $breakpoint-desktop) {
+    padding: 1rem 1.5rem;
+    background:#0000003b;
+    backdrop-filter: blur(10px);
+  }
+
+  // Brand Layout Blocks
+  .logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  max-width: 180px; // Standard brand container bounds
+  height: auto;
+  padding: 8px;
+    border-radius: 44px;
+    background: #0093ab8a;
+
+  @media (max-width: $breakpoint-desktop) {
+    max-width: 120px; // Clean, structural step down for small viewports/mobile screens
+    background: #bdbcbc00;
+  }
+
+  .logoImage {
+    width: 100%;
+    height: auto;
+    object-fit: contain; // Guarantees the image scale factor never stretches out of aspect ratio
+    display: block;
+    
+    // Optional filter to ensure clear definition if placed over unpredictable backgrounds
+    filter: drop-shadow(0px 2px 4px rgba(0, 0, 0, 0.15));
+  }
+}
+
+  // Center Premium Capsule Menu Track
+  .navLinksCapsule {
+    display: flex;
+    align-items: center;
+
+    gap: 1.75rem;
+    background: #0093ab8a;
+    border: 1px solid $glass-capsule-border;
+    backdrop-filter: $glass-blur;
+    -webkit-backdrop-filter: $glass-blur;
+    padding: .55rem 2rem;
+    border-radius: 100px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.12);
+
+    @media (max-width: $breakpoint-desktop) {
+      display: none;
+    }
+
+    a {
+      color: $color-white;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 400;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: opacity 0.25s ease;
+      // text-shadow: 0 1px 2px #00000079;
+
+      &:hover {
+        opacity: 0.75;
+      }
+
+      .chevron {
+        font-size: 0.6rem;
+        opacity: 0.8;
+        transform: scaleX(1.2);
+      }
+    }
+  }
+
+  // Interactive Accent Button Styles
+  .headerActions {
+    @media (max-width: $breakpoint-desktop) {
+      display: none;
+    }
+  }
+
+  .btnMeeting {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.25rem;
+    background-color: #22c55ebf;
+    color: #fff;
+    text-decoration: none;
+    padding: .3rem .3rem .3rem 1.65rem;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    box-shadow: 0 4px 20px rgba($color-lime, 0.15);
+
+
+    
+          @media (max-width: 480px) {
+      padding: 9px 9px 0 15px;
+      gap: 0;
+    }
+
+    &:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 24px rgba($color-lime, 0.3);
+      
+      .arrow-circle {
+        transform: rotate(45deg);
+      }
+    }
+
+    .arrow-circle {
+      width: 36px;
+      height: 36px;
+      background-color: transparent;
+      border: 1.5px solid #fff;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 1.1rem;
+      transition: transform 0.3s ease;
+    }
+  }
+
+  // Interactive Modular Hamburger Triggers
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 24px;
+    height: 16px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    z-index: 120; // Mounts on top of sliding panel arrays
+
+    span {
+      width: 100%;
+      height: 2px;
+      background-color: $color-white;
+      border-radius: 4px;
+      transition: all 0.3s ease;
+      transform-origin: left center;
+    }
+
+    @media (max-width: $breakpoint-desktop) {
+      display: flex;
+    }
+
+    &.isActive {
+      span { background-color: $color-dark-text; } // Flips to stand out cleanly over white drawer layout
+      span:nth-child(1) { transform: rotate(45deg) translate(1px, 0px); }
+      span:nth-child(2) { opacity: 0; transform: scale(0); }
+      span:nth-child(3) { transform: rotate(-45deg) translate(1px, 0px); }
+    }
+  }
+
+  // Modern Asymmetric Right-Hand Drawer System
+  .mobileDrawerOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(8px);
+    z-index: 110;
+    opacity: 0;
+    visibility: hidden;
+    transition: $transition-fluid;
+   
+
+    // Slide implementation bounds
+    .drawerPanel {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 80%; // Strictly locks down the 80% right attachment constraint
+      height: 100%;
+      background: #b9e2e9;
+      box-shadow: -10px 0 40px rgba(0,0,0,0.15);
+       border-radius: 40px 0 40px 0;
+      padding: 6rem 2.5rem 2.5rem 2.5rem;
+      box-sizing: border-box;
+      transform: translateX(100%);
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+
+
+      
+          @media (max-width: 480px) {
+           padding: 6rem 2.3rem 2.5rem 2.5rem;
+
+    }
+    }
+
+    &.isOpen {
+      opacity: 1;
+      visibility: visible;
+
+      .drawerPanel {
+        transform: translateX(0);
+      }
+    }
+  }
+
+  .mobileLinks {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+
+    a {
+      color: $color-dark-text;
+      font-size: 1rem;
+      font-weight: 500;
+      text-decoration: none;
+      border-bottom: 1px solid #f1f5f9;
+      padding-bottom: 0.75rem;
+    }
+
+    .mobileAction {
+      margin-top: 1.5rem;
+      
+      .btnMeeting {
+        width: 100%;
+        justify-content: space-between;
+        box-sizing: border-box;
+      }
+    }
+  }
+}

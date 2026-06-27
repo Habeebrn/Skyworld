@@ -1,0 +1,379 @@
+// Theme Color Token Palette
+$bg-footer-dark: #006d7f;
+$brand-lime: #22C55E; // The bright signature lime green accent from the screenshot
+$text-light: #ffffff;
+$text-dimmed: #94a3b8;
+$border-card-dark: #1e293b;
+$font-sans: sans-serif;
+
+.main-footer {
+  width: 100%;
+//   background-color: #0f172a; // Outer page block fallback
+//   padding-top: 40px;
+  box-sizing: border-box;
+
+  .footer-container {
+    background-color: $bg-footer-dark;
+    width: 100%;
+    // max-width: 1440px;
+    margin: 0 auto;
+    position: relative;
+    box-sizing: border-box;
+    padding: 60px 80px 30px 80px;
+    
+    // Captures the beautiful curved stadium roof profile from the reference screenshot
+    // border-top-left-radius: 40px;
+    // border-top-right-radius: 40px;
+    
+    // // Subtle premium top header highlight line
+    // border-top: 2px solid rgba($brand-lime, 0.4);
+
+    @media (max-width: 992px) {
+      padding: 50px 40px 30px 40px;
+      border-top-left-radius: 24px;
+      border-top-right-radius: 24px;
+    }
+
+    @media (max-width: 576px) {
+      padding: 40px 20px 20px 20px;
+    }
+
+            @media (max-width: 480px) {
+      border-top-left-radius: 0;
+      border-top-right-radius: 0;
+    }
+  }
+}
+
+// Top Utilities Row Layout
+.footer-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 60px;
+  gap: 30px;
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    align-items: fill;
+    gap: 40px;
+    margin-bottom: 40px;
+  }
+
+  .footer-logo-zone {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    .company-logo {
+      height: 44px;
+      width: auto;
+      object-fit: contain;
+      align-self: flex-start;
+    }
+
+    .logo-subtext {
+      color: #64748b;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-family: $font-sans;
+    }
+  }
+
+  .footer-social-zone {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+
+    .social-box {
+      width: 40px;
+      height: 40px;
+      border: 1px solid rgba($text-dimmed, 0.2);
+      border-radius: 6px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: $text-light;
+      font-size: 0.95rem;
+      text-decoration: none;
+      background-color: rgba(255, 255, 255, 0.02);
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+
+      &:hover {
+        color: $bg-footer-dark;
+        background-color: $text-light;
+        border-color: $text-light;
+        transform: translateY(-2px);
+      }
+    }
+  }
+}
+
+// Nav Lists and Layout Columns Matrix
+.footer-navigation-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1.3fr 1.5fr;
+  gap: 32px;
+  position: relative;
+  margin-bottom: 40px;
+
+  @media (max-width: 1200px) {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .nav-column {
+    font-family: $font-sans;
+
+    .column-title {
+      color: $brand-lime;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      margin: 0 0 24px 0;
+      position: relative;
+      display: inline-block;
+
+      &::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        bottom: -6px;
+        width: 32px;
+        height: 1px;
+        background-color: rgba($brand-lime, 0.4);
+      }
+    }
+
+    .links-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+
+      li {
+        display: flex;
+        align-items: center;
+
+        // Custom double chevron item prefix directly implemented through pseudo elements
+        &::before {
+          content: '»';
+          color: rgba($brand-lime, 0.6);
+          font-size: 1rem;
+          
+          margin-right: 12px;
+          line-height: 1;
+        }
+
+        a {
+          color: $text-light;
+          font-size: 0.95rem;
+          text-decoration: none;
+          font-weight: 400;
+          transition: color 0.2s ease, transform 0.2s ease;
+          display: inline-block;
+
+          &:hover {
+            color: $brand-lime;
+            transform: translateX(2px);
+          }
+        }
+      }
+    }
+  }
+}
+
+// // Right Floating Artwork Canvas Block
+// .footer-graphic-box {
+//   display: flex;
+//   justify-content: space-between;
+//   align-items: flex-end;
+//   position: relative;
+
+//   @media (max-width: 1200px) {
+//     grid-column: span 3;
+//     justify-content: flex-end;
+//     margin-top: 20px;
+//   }
+
+//   @media (max-width: 768px) {
+//     grid-column: span 1;
+//   }
+
+//   // Giant abstract design line motif matching the right background style layout
+//   .giant-accent-letter {
+//     position: absolute;
+//     right: 30px;
+//     bottom: -40px;
+//     font-size: 18rem;
+//     font-weight: 900;
+//     font-family: 'Times New Roman', serif;
+//     color: transparent;
+//     -webkit-text-stroke: 2px rgba($brand-lime, 0.15);
+//     line-height: 0.8;
+//     user-select: none;
+//     pointer-events: none;
+
+//     @media (max-width: 576px) {
+//       font-size: 12rem;
+//       right: 0px;
+//     }
+//   }
+
+//   // Scroll to Top Sticky Bubble Element
+//   .scroll-top-btn {
+//     background-color: rgba($brand-lime, 0.85);
+//     color: $bg-footer-dark;
+//     border: none;
+//     width: 48px;
+//     height: 48px;
+//     border-radius: 50%;
+//     display: flex;
+//     justify-content: center;
+//     align-items: center;
+//     font-size: 1.25rem;
+//     cursor: pointer;
+//     z-index: 5;
+//     transition: transform 0.2s cubic-bezier(0.2, 0, 0, 1), 
+//                 background-color 0.2s ease, 
+//                 box-shadow 0.2s ease;
+//     box-shadow: 0px 4px 12px rgba($brand-lime, 0.2);
+
+//     &:hover {
+//       background-color: $brand-lime;
+//       transform: translateY(-4px) scale(1.05);
+//       box-shadow: 0px 8px 20px rgba($brand-lime, 0.4);
+//     }
+
+//     &:active {
+//       transform: translateY(-1px) scale(0.98);
+//     }
+//   }
+// }
+
+
+// Right Floating Artwork Canvas Block
+.footer-graphic-box {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+  // position: relative;
+  overflow: hidden;
+
+
+         @media (max-width: 480px) {
+
+          justify-content: center !important;
+
+
+      }
+
+  @media (max-width: 1200px) {
+    grid-column: span 3;
+    justify-content: flex-end;
+    margin-top: 20px;
+    height: 150px;
+  }
+
+  @media (max-width: 768px) {
+    grid-column: span 1;
+    height: 120px;
+  }
+
+  // Beautiful modern asset watermark treatment
+  .giant-accent-logo {
+    position: absolute;
+    // right: -20px;
+    // bottom: -30px;
+    height: 190px;
+    width: auto;
+    object-fit: contain;
+    opacity: 1; // Keeps it soft, abstract, and backgrounded
+    filter: brightness(0) invert(1); // Forces the image to render purely as flat white light shape
+    user-select: none;
+    pointer-events: none;
+
+    @media (max-width: 576px) {
+      height: 160px;
+      // right: -10px;
+      // bottom: -15px;
+    }
+  }
+}
+
+
+
+// Attractive Bottom Area
+.footer-bottom-bar {
+  margin-top: 40px;
+  width: 100%;
+  font-family: $font-sans;
+
+  .bottom-divider-glow {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, 
+      rgba($border-card-dark, 0.1) 0%, 
+      rgba($text-dimmed, 0.2) 50%, 
+      rgba($border-card-dark, 0.1) 100%
+    );
+    margin-bottom: 24px;
+  }
+
+  .bottom-flex-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+
+    @media (max-width: 768px) {
+      flex-direction: column-reverse;
+      text-align: center;
+      gap: 16px;
+    }
+
+    .copyright-text {
+      color: #f1f1f1;
+      font-size: 0.85rem;
+      margin: 0;
+    }
+
+    .legal-policy-links {
+      display: flex;
+      gap: 24px;
+
+      @media (max-width: 576px) {
+        gap: 16px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      a {
+        color: #f1f1f1;
+        font-size: 0.85rem;
+        text-decoration: none;
+        transition: color 0.2s ease;
+
+        &:hover {
+          color: $brand-lime;
+        }
+      }
+    }
+  }
+}
+
+.contact-list {
+
+li {
+  display: flex;
+  gap: 10px;
+}
+
+}

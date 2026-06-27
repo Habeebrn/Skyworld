@@ -1,0 +1,383 @@
+// Theme Variables
+$bg-canvas: #ffffff;
+$bg-lavender: #0093ab; // Soft lavender base
+$bg-lavender-deep: #ccaeff; // Darker purple gradient block for the CTA box
+$bg-dark: #000000;
+$text-dark: #111827;
+$text-muted: #6b7280;
+$brand-purple: #7c3aed;
+$bg-laveller: #3aed49a2;
+$font-sans: sans-serif;
+
+.about-team-section {
+  width: 100%;
+  background-color: $bg-canvas;
+  padding: 80px 0;
+  box-sizing: border-box;
+
+  .section-container {
+    // max-width: 1200px;
+    width: 90%;
+    margin: 0 auto;
+  }
+}
+
+// Global Badges Use
+.mini-badge {
+  background-color: #f3e8ff;
+  color: #6b21a8;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 6px 16px;
+  border-radius: 20px;
+  display: inline-block;
+  margin-bottom: 14px;
+}
+
+// Top Info Layout Styles
+.stats-header-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: flex-start;
+  margin-bottom: 48px;
+
+  @media (max-width: 992px) {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .section-title {
+    font-size:clamp(2rem, 3.5vw, 4rem);;
+    font-weight: 400;
+  
+    color: $text-dark;
+    margin: 0;
+
+    @media (max-width: 576px) {
+      font-size: 2.2rem;
+    }
+  }
+
+  .header-right {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    .header-description {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: $text-muted;
+      margin: 0;
+    }
+
+    .action-buttons-group {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+
+      .btn-dark-link {
+        background-color: $bg-dark;
+        color: #ffffff;
+        border: none;
+        border-radius: 30px;
+        padding: 12px 28px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: opacity 0.2s ease;
+
+        &:hover { opacity: 0.9; }
+      }
+
+      .btn-video-play {
+        background: none;
+        border: none;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+
+        .play-icon-bubble {
+          width: 44px;
+          height: 44px;
+          border-radius: 50%;
+          background-color: #f3e8ff;
+          color: $brand-purple;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          font-size: 1rem;
+          transition: transform 0.2s ease;
+
+          &:hover { transform: scale(1.05); }
+        }
+      }
+    }
+  }
+}
+
+// Five-Column Stats Grid with Asymmetric Row Alignment
+.stats-display-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+  align-items: flex-start; // Ensures shorter variants top-align correctly
+  margin-bottom: 80px;
+
+  @media (max-width: 1200px) {
+    grid-template-columns: repeat(3, 1fr);
+    align-items: stretch;
+  }
+  @media (max-width: 768px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  @media (max-width: 480px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+// Base Card Setup
+.stat-grid-item {
+  border-radius: 20px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+
+  &:hover {
+    transform: translateY(-4px);
+  }
+
+  // HEIGHT VARIANT 1: Tall Frames (1st and 5th element columns)
+  &.variant-tall {
+    height: 310px;
+
+    @media (max-width: 1200px) {
+      height: 240px;
+    }
+  }
+
+  // HEIGHT VARIANT 2: Medium Frames (2nd and 4th element columns)
+  &.variant-medium {
+    height: 240px;
+    margin-top: 35px; // Pushes it down slightly to break line uniform rules cleanly
+
+    @media (max-width: 1200px) {
+      margin-top: 0;
+    }
+  }
+
+  // HEIGHT VARIANT 3: Shorter Staggered Card (3rd element center column)
+  &.variant-short {
+    // height: 210px;
+    margin-top: 50px; // Gives the standalone tucked floating depth layout format
+
+    @media (max-width: 1200px) {
+      margin-top: 0;
+      height: 240px;
+    }
+  }
+
+  // Type: Pure Image Box
+  &.type-image {
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  // Type: Counter Box
+  &.type-counter {
+    background-color: #00bfa51f;
+    padding: 30px 24px;
+
+    .counter-number {
+      font-size: 3rem;
+      font-weight: 400;
+      color: $text-dark;
+      margin: 0 0 6px 0;
+      letter-spacing: -0.02em;
+    }
+    .counter-label {
+      font-size:1.05rem;
+      font-weight: 500;
+      color: #111827;
+      margin: 0 0 12px 0;
+    }
+    .counter-desc {
+      font-size: 0.9rem;
+      line-height: 1.4;
+      color: #555566;
+      margin: 0;
+    }
+  }
+
+  // Type: Floating Center Tile Box
+  &.type-video-card {
+    background-color: #f1f5f5;
+    border: 1px solid #ebeeec;
+    padding: 24px;
+    box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.02);
+
+    .video-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+
+      .video-mini-icon {
+        font-size: 1.2rem;
+        background-color: #f3e8ff;
+        padding: 6px;
+        border-radius: 8px;
+      }
+      .arrow-diagonal {
+        color: $text-muted;
+        font-size: 1.1rem;
+      }
+    }
+    .video-label {
+      font-size: 1.05rem;
+      margin-bottom: 10px;
+      color: #111827;
+      font-weight: 500;
+    }
+    .video-count {
+      font-size: 1.8rem;
+      font-weight: 500;
+      color: $text-dark;
+      margin: 2px 0 6px 0;
+    }
+    .video-desc {
+      font-size: 0.9rem;
+      color: $text-muted;
+      margin: 0;
+    }
+  }
+
+  // Type: Distinct Highlight End Call-To-Action Box
+  &.type-cta-card {
+    background: linear-gradient(135deg, #fff 0%, #52a9ff 100%);
+    padding: 32px 24px;
+    justify-content: flex-end;
+
+    .avatar-pile {
+      display: flex;
+      align-items: center;
+      margin-bottom: auto;
+
+      .stacked-avatar {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid #b08bf8;
+        margin-right: -10px;
+
+        &:last-child { margin-right: 0; }
+      }
+    }
+
+    .cta-title {
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: $text-dark;
+      margin: 0 0 6px 0;
+      letter-spacing: -0.01em;
+    }
+    .cta-desc {
+      font-size: 0.9rem;
+      // line-height: 1.4;
+      color: #374151;
+      margin: 0;
+    }
+  }
+}
+
+// Line Divider
+.section-divider-line {
+  width: 100%;
+  height: 1px;
+  background-color: #e5e7eb;
+  margin-bottom: 60px;
+}
+
+// Bottom Team Sections
+.team-header-block {
+  text-align: center;
+  margin-bottom: 70px;
+
+  .team-main-title {
+    font-size: clamp(2rem, 3.5vw, 4rem);
+    font-weight: 400;
+    color: $text-dark;
+    margin-bottom: 20px;
+    letter-spacing: -0.02em;
+  }
+}
+
+.team-members-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+
+  @media (max-width: 992px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  @media (max-width: 576px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.team-card-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  .team-image-frame {
+    width: 100%;
+    height: 320px;
+    background-color: $bg-lavender;
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+
+    img {
+      width: 92%;
+      height: 92%;
+      object-fit: cover;
+      border-top-left-radius: 12px;
+      border-top-right-radius: 12px;
+      transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+  }
+
+  &:hover .team-image-frame img {
+    transform: scale(1.03);
+  }
+
+  .team-card-meta {
+    text-align: center;
+
+    .member-name {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: $text-dark;
+      margin: 0 0 4px 0;
+    }
+
+    .member-role {
+      font-size: 0.9rem;
+      color: $text-muted;
+      margin: 0;
+    }
+  }
+}
